@@ -1,0 +1,55 @@
+.lart-social-topbar {
+  width: 100%;
+  border-bottom: 1px solid #EFE6E4;
+  background: linear-gradient(
+    110deg,
+    #F8F1F0 0%,
+    #F5F7F8 100%
+  );
+}
+
+.lart-social-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 34px;
+}
+
+.lart-social-topbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #776E6D;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lart-social-topbar a:hover {
+  color: #B77D7C;
+}
+
+.lart-social-topbar a:focus-visible {
+  outline: 2px solid #B77D7C;
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+
+@media (max-width: 767.98px) {
+  .lart-social-topbar-inner {
+    height: 32px;
+  }
+
+  .lart-social-topbar a {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lart-social-topbar a {
+    transition: none;
+  }
+}

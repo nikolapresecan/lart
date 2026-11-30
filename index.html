@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <meta
+      name="description"
+      content="L'ART by LT – unikatan ručno izrađen nakit od polimerne gline. Otkrij kreativne detalje s posebnom osobnošću."
+    />
+
+    <title>L'ART by LT | Ručno izrađen nakit</title>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('__lart_route');
+
+        if (!redirect) return;
+
+        const basePath = window.location.pathname;
+
+        if (
+          redirect.startsWith(basePath) &&
+          !redirect.startsWith('//')
+        ) {
+          window.history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

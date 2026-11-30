@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="theme-color"
+      content="#FFFFFF"
+    />
+    <title>404 | L'ART</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 24px;
+        background: #FFFFFF;
+        color: #222222;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .error-page {
+        width: 100%;
+        max-width: 650px;
+        text-align: center;
+      }
+
+      .brand {
+        display: inline-block;
+        margin-bottom: 65px;
+        color: #222222;
+        font-family: Georgia, serif;
+        font-size: 34px;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-decoration: none;
+      }
+
+      .error-number {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 20px;
+        font-family: Georgia, serif;
+        font-size: clamp(110px, 22vw, 185px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -8px;
+      }
+
+      .error-number::before {
+        position: absolute;
+        z-index: -1;
+        top: 20%;
+        left: -10%;
+        width: 65%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(229, 173, 172, 0.27);
+        content: "";
+      }
+
+      .error-number::after {
+        position: absolute;
+        z-index: -1;
+        right: -8%;
+        bottom: 5%;
+        width: 48%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(183, 220, 229, 0.4);
+        content: "";
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-family: Georgia, serif;
+        font-size: clamp(29px, 5vw, 42px);
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      .description {
+        max-width: 450px;
+        margin: 0 auto;
+        color: #777777;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .home-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        margin-top: 35px;
+        padding: 14px 30px;
+        border-radius: 4px;
+        background: #E5ADAC;
+        color: #222222;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+      }
+
+      .home-link:hover {
+        background: #D99F9E;
+      }
+
+      .home-link:focus-visible,
+      .brand:focus-visible {
+        outline: 2px solid #222222;
+        outline-offset: 4px;
+      }
+
+      .footer {
+        margin-top: 75px;
+        color: #999999;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        font-style: italic;
+      }
+
+      @media (max-width: 479px) {
+        .brand {
+          margin-bottom: 50px;
+          font-size: 29px;
+        }
+
+        .error-number {
+          letter-spacing: -5px;
+        }
+
+        .description {
+          font-size: 14px;
+        }
+
+        .footer {
+          margin-top: 60px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-link {
+          transition: none;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        const pathname = window.location.pathname;
+
+        const routeMatch = pathname.match(
+          /^(.*\/)(collection(?:\/[^/]+)?|cart|checkout|about|contact)\/?$/
+        );
+
+        if (!routeMatch) return;
+
+        const basePath = routeMatch[1];
+
+        const originalUrl =
+          pathname +
+          window.location.search +
+          window.location.hash;
+
+        const redirectUrl =
+          basePath +
+          '?__lart_route=' +
+          encodeURIComponent(originalUrl);
+
+        window.location.replace(redirectUrl);
+      })();
+    </script>
+  </head>
+
+  <body>
+    <main class="error-page">
+      <a
+        href="/"
+        class="brand"
+        aria-label="L'ART - početna stranica"
+      >
+        L'ART
+      </a>
+
+      <div class="error-number" aria-hidden="true">
+        404
+      </div>
+
+      <h1>Ova stranica nije pronađena.</h1>
+
+      <p class="description">
+        Izgleda da stranica koju tražiš ne postoji
+        ili je promijenila adresu. Vrati se na
+        početnu i nastavi istraživati.
+      </p>
+
+      <a href="/" class="home-link">
+        Povratak na početnu
+      </a>
+
+      <p class="footer">
+        Svaki detalj ima svoju priču.
+      </p>
+    </main>
+  </body>
+</html>

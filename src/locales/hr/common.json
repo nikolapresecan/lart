@@ -1,0 +1,47 @@
+{
+  "brand": {
+    "name": "L'ART",
+    "fullName": "L'ART by LT",
+    "description": "Ručno izrađen nakit od polimerne gline. Mali detalji s velikom osobnošću."
+  },
+  "navigation": {
+    "home": "Početna",
+    "collection": "Kolekcija",
+    "about": "O nama",
+    "contact": "Kontakt",
+    "cart": "Košarica",
+    "cartCount_one": "Košarica, {{count}} proizvod",
+    "cartCount_few": "Košarica, {{count}} proizvoda",
+    "cartCount_other": "Košarica, {{count}} proizvoda",
+    "homeAria": "L'ART – početna stranica",
+    "mainNavigation": "Glavna navigacija",
+    "mobileMenu": "Mobilni izbornik",
+    "openMenu": "Otvori izbornik",
+    "closeMenu": "Zatvori izbornik"
+  },
+  "mobileMenu": {
+    "featureTitle": "Ručno izrađeno s ljubavlju",
+    "featureDescription": "Posebni detalji za tvoj osobni stil."
+  },
+  "footer": {
+    "legalTitle": "Pravne informacije",
+    "informationTitle": "Informacije",
+    "privacy": "Politika privatnosti",
+    "terms": "Uvjeti kupnje",
+    "delivery": "Dostava i povrati",
+    "copyright": "© {{year}} L'ART - Sva prava pridržana."
+  },
+  "social": {
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "instagramAria": "L'ART na Instagramu",
+    "facebookAria": "L'ART na Facebooku"
+  },
+  "buttons": {
+    "exploreCollection": "Istraži kolekciju",
+    "sendMessage": "Pošalji poruku",
+    "addToCart": "Dodaj u košaricu",
+    "continue": "Nastavi",
+    "back": "Natrag"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "intro": {
+    "eyebrow": "UPOZNAJ L'ART",
+    "title": "Nakit koji nosi",
+    "highlight": "dio priče.",
+    "description": "L'ART by LT nastao je iz ljubavi prema kreativnosti, detaljima i ručnoj izradi. Svaki komad nakita ima svoj karakter i posebnu priču."
+  },
+  "story": {
+    "eyebrow": "OSOBA IZA BRENDA",
+    "title": "Bok, ja sam",
+    "highlight": "Leonarda.",
+    "paragraphOne": "Moje ime je Leonarda Topolovčan i dolazim iz Virovitice. Moja priča s izradom nakita započela je prije nekoliko godina, iz želje za kreativnim izražavanjem.",
+    "paragraphTwo": "Volim istraživati nove tehnike, kombinirati boje i materijale te stvarati komade nakita koji su drugačiji i osobni.",
+    "paragraphThree": "Inspiraciju pronalazim u svakodnevnim detaljima koji me okružuju. Upravo zato želim da nakit koji izrađujem bude više od modnog dodatka – mali način izražavanja vlastitog stila.",
+    "signature": "Ručno izrađeno s pažnjom.",
+    "imageAlt": "Primjer ručno izrađenog nakita L'ART",
+    "imageLabel": "Handmade with love"
+  },
+  "values": {
+    "eyebrow": "ONO ŠTO L'ART ČINI POSEBNIM",
+    "title": "Mali detalji čine razliku.",
+    "description": "Od ideje do gotovog komada nakita, najvažniji su kreativnost, pažnja i osobni pristup.",
+    "handmade": {
+      "title": "Ručna izrada",
+      "description": "Svaki komad nastaje uz pažljiv odabir boja, oblika i detalja."
+    },
+    "creativity": {
+      "title": "Kreativnost",
+      "description": "Polimerna glina pruža mnogo mogućnosti za različite stilove i zanimljive kombinacije."
+    },
+    "personal": {
+      "title": "Osobni pristup",
+      "description": "Za posebne želje i moguće prilagodbe uvijek se možeš javiti i dogovoriti detalje."
+    }
+  },
+  "cta": {
+    "eyebrow": "ISTRAŽI L'ART",
+    "title": "Pronađi detalj koji",
+    "highlight": "govori o tebi.",
+    "description": "Istraži kolekciju ručno izrađenog nakita i pronađi svoj novi favorit.",
+    "button": "Pogledaj kolekciju"
+  }
+}

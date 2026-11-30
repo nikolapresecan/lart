@@ -1,0 +1,59 @@
+{
+  "collection": {
+    "eyebrow": "L'ART · RUČNO IZRAĐEN NAKIT",
+    "title": "Otkrij svoju novu omiljenu kombinaciju.",
+    "description": "Istraži kolekciju ručno izrađenog nakita, pronađi svoj stil i odaberi detalje koji te najbolje opisuju.",
+    "searchPlaceholder": "Pretraži kolekciju...",
+    "searchAria": "Pretraži kolekciju",
+    "count_one": "{{count}} proizvod",
+    "count_few": "{{count}} proizvoda",
+    "count_other": "{{count}} proizvoda",
+    "emptyTitle": "Nema pronađenih proizvoda",
+    "emptyDescription": "Pokušaj s drugim pojmom pretraživanja ili pogledaj cijelu kolekciju.",
+    "showAll": "Prikaži sve proizvode",
+    "demoNote": "Prikazane cijene i nazivi proizvoda ogledni su podaci za demonstraciju web-trgovine."
+  },
+  "card": {
+    "view": "Pogledaj {{name}}",
+    "unavailable": "Trenutačno nedostupno"
+  },
+  "sort": {
+    "ariaLabel": "Sortiraj proizvode: {{value}}",
+    "menuLabel": "Sortiraj proizvode",
+    "default": "Preporučeno",
+    "priceAsc": "Najniža cijena",
+    "priceDesc": "Najviša cijena",
+    "name": "Naziv A – Ž"
+  },
+  "details": {
+    "breadcrumbAria": "Navigacija",
+    "home": "Početna",
+    "collection": "Kolekcija",
+    "notFoundTitle": "Proizvod nije pronađen",
+    "notFoundDescription": "Traženi proizvod nije dostupan.",
+    "backToCollection": "Povratak na proizvode",
+    "galleryAria": "Galerija: {{name}}, fotografija {{current}} od {{total}}",
+    "photoAlt": "{{name}}, fotografija {{current}}",
+    "photosLabel": "Fotografije proizvoda",
+    "showPhoto": "Prikaži fotografiju {{number}}",
+    "eyebrow": "L'ART · RUČNO IZRAĐEN NAKIT",
+    "available": "Dostupno za upit",
+    "unavailable": "Trenutačno nedostupno",
+    "customizationTitle": "Po tvojoj želji",
+    "customizationDescription": "Želiš drugačiju kopču, kukicu ili neki drugi detalj? Napiši svoju želju, a mogućnost izrade potvrdit ćemo uz ponudu.",
+    "customizationLabel": "Posebne želje",
+    "optional": "(neobavezno)",
+    "customizationPlaceholder": "Npr. isti model sa srebrnom kopčom...",
+    "quantity": "Količina",
+    "decreaseQuantity": "Smanji količinu",
+    "increaseQuantity": "Povećaj količinu",
+    "addToCart": "Dodaj u košaricu",
+    "cartAdded": "Proizvod je dodan u košaricu.",
+    "quantityLimit": "Maksimalna količina po proizvodu je 99.",
+    "cartError": "Proizvod nije moguće dodati u košaricu. Pokušaj ponovno.",
+    "orderNote": "Slanjem zahtjeva ne obavlja se plaćanje. Nakon pregleda zahtjeva vlasnica šalje ponudu s konačnom cijenom i informacijama o dostavi.",
+    "benefitHandmade": "Ručna izrada",
+    "benefitEmail": "Ponuda putem e-maila",
+    "demoNotice": "Demo prikaz – nazivi i cijene su ogledni."
+  }
+}

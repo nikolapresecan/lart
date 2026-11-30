@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": "L'ART · KONTAKT",
+    "title": "Imaš pitanje?",
+    "highlight": "Javi nam se.",
+    "description": "Zanima te neki komad nakita, njegova dostupnost ili posebna prilagodba? Veselimo se tvojoj poruci."
+  },
+  "details": {
+    "eyebrow": "OSTANIMO U KONTAKTU",
+    "title": "Ovdje smo za",
+    "highlight": "tvoja pitanja.",
+    "description": "Piši nam putem obrasca ili se javi izravno putem e-maila i društvenih mreža. Rado ćemo pomoći oko odabira i mogućih prilagodbi nakita."
+  },
+  "methods": {
+    "email": "E-MAIL",
+    "instagram": "INSTAGRAM",
+    "instagramHandle": "@lart_by_lt",
+    "facebook": "FACEBOOK"
+  },
+  "form": {
+    "eyebrow": "POŠALJI UPIT",
+    "title": "Napiši nam poruku.",
+    "description": "Imaš pitanje ili posebnu želju? Ispuni obrazac i pošalji nam svoj upit.",
+    "nameLabel": "Ime i prezime",
+    "namePlaceholder": "Tvoje ime i prezime",
+    "emailLabel": "E-mail adresa",
+    "emailPlaceholder": "ime@primjer.hr",
+    "messageLabel": "Tvoja poruka",
+    "messagePlaceholder": "Napiši nam što te zanima...",
+    "submit": "Pošalji poruku",
+    "sending": "Slanje poruke...",
+    "validationError": "Molimo ispuni sva obvezna polja.",
+    "demoSuccess": "Testno slanje uspješno! Ovo je demonstracija obrasca. Poruka nije stvarno poslana.",
+    "success": "Poruka je uspješno poslana! Hvala ti na javljanju. Odgovorit ćemo ti u najkraćem mogućem roku.",
+    "error": "Poruka nije poslana. Pokušaj ponovno ili nam se javi izravno putem e-maila."
+  },
+  "specialRequest": {
+    "title": "Imaš posebnu ideju?",
+    "description": "Drugačija boja, kopča ili neki drugi detalj? Javi nam se i provjeri koje su prilagodbe moguće.",
+    "collectionButton": "Kolekcija"
+  }
+}

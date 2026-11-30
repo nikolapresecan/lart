@@ -1,0 +1,143 @@
+.lart-sort-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.lart-sort-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #E7DEDC;
+  border-radius: 11px;
+  background-color: #FFFFFF;
+  color: #383333;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lart-sort-trigger:hover {
+  border-color: #D7C6C3;
+  background-color: #FFFCFB;
+}
+
+.lart-sort-trigger.is-open {
+  border-color: #D49B9A;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(229, 173, 172, 0.13);
+}
+
+.lart-sort-trigger:focus-visible {
+  outline: 2px solid #C98585;
+  outline-offset: 3px;
+}
+
+.lart-sort-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lart-sort-trigger i {
+  flex-shrink: 0;
+  color: #777777;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.lart-sort-trigger.is-open i {
+  transform: rotate(180deg);
+}
+
+.lart-sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: max-content;
+  min-width: max(100%, 190px);
+  max-width: calc(100vw - 30px);
+  padding: 6px;
+  border: 1px solid #EEE4E2;
+  border-radius: 13px;
+  background-color: #FFFFFF;
+  box-shadow: 0 14px 36px rgba(55, 37, 37, 0.12);
+}
+
+.lart-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 41px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #444444;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.lart-sort-option:hover,
+.lart-sort-option:focus-visible {
+  background-color: #FCF2F1;
+  outline: none;
+}
+
+.lart-sort-option.is-selected {
+  background-color: #F9EAE9;
+  color: #A86F6F;
+  font-weight: 600;
+}
+
+.lart-sort-option.is-selected:hover,
+.lart-sort-option.is-selected:focus-visible {
+  background-color: #F6DEDC;
+}
+
+.lart-sort-option i {
+  flex-shrink: 0;
+  color: #B77D7C;
+  font-size: 16px;
+}
+
+@media (max-width: 767.98px) {
+  .lart-sort-trigger {
+    height: 43px;
+    padding: 0 12px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .lart-sort-trigger {
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lart-sort-trigger,
+  .lart-sort-trigger i,
+  .lart-sort-option {
+    transition: none;
+  }
+}

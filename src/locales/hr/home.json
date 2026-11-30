@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "RUČNO IZRAĐEN NAKIT",
+    "title": "Mali detalji.",
+    "highlight": "Velika osobnost.",
+    "description": "Unikatan nakit od polimerne gline, izrađen s pažnjom prema svakom detalju. Pronađi komad koji će na poseban način upotpuniti tvoj stil.",
+    "button": "Istraži kolekciju",
+    "detailOne": "Ručna izrada",
+    "detailTwo": "Posebnost u svakom detalju"
+  },
+  "featured": {
+    "eyebrow": "IZDVOJENO IZ KOLEKCIJE",
+    "title": "Pronađi svoj novi favorit.",
+    "description": "Nakit s karakterom, za male svakodnevne trenutke i posebne prilike."
+  },
+  "editorial": {
+    "photoNote": "Ručno izrađeno s pažnjom.",
+    "eyebrow": "LJEPOTA RUČNE IZRADE",
+    "title": "Nije samo dodatak.",
+    "highlight": "To je dio tebe.",
+    "descriptionOne": "Svaki komad nakita nastaje s pažnjom prema boji, obliku i detaljima. Upravo ti mali elementi daju mu poseban karakter.",
+    "descriptionTwo": "Bilo da voliš nježan, jednostavan ili odvažniji stil, odaberi nakit u kojem se prepoznaješ.",
+    "signature": "Svaki detalj ima svoju priču."
+  },
+  "process": {
+    "eyebrow": "JEDNOSTAVNO I OSOBNO",
+    "title": "Kako do svog nakita?",
+    "description": "Od odabira do dogovora, u tri jednostavna koraka.",
+    "stepOne": {
+      "number": "01",
+      "title": "Odaberi favorita",
+      "description": "Istraži kolekciju i dodaj odabrane komade nakita u košaricu."
+    },
+    "stepTwo": {
+      "number": "02",
+      "title": "Pošalji zahtjev",
+      "description": "Ostavi kontaktne podatke i eventualne posebne želje, bez obveze kupnje."
+    },
+    "stepThree": {
+      "number": "03",
+      "title": "Dogovorimo detalje",
+      "description": "Nakon pregleda zahtjeva dobivaš ponudu s konačnom cijenom i informacijama o dostavi."
+    }
+  },
+  "product": {
+    "view": "Pogledaj {{name}}"
+  }
+}
