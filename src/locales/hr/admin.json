@@ -1,0 +1,26 @@
+{
+  "loading": "Učitavanje...",
+  "login": {
+    "title": "Prijava u administraciju",
+    "description": "Pristup je namijenjen isključivo ovlaštenim administratorima.",
+    "email": "E-mail adresa",
+    "password": "Lozinka",
+    "submit": "Prijavi se",
+    "submitting": "Prijavljivanje...",
+    "error": "Prijava nije uspjela. Provjeri podatke i pokušaj ponovno.",
+    "accessDenied": "Ovaj račun nema pristup administraciji.",
+    "verifyEmail": "Poslana je poveznica za potvrdu e-mail adrese. Nakon potvrde ponovno se prijavi.",
+    "forgotPassword": "Zaboravljena lozinka?",
+    "resetEmailRequired": "Unesi e-mail adresu za oporavak lozinke.",
+    "resetSuccess": "Ako račun postoji, poslana je poruka s uputama za promjenu lozinke.",
+    "resetError": "Zahtjev za promjenu lozinke nije uspio. Pokušaj ponovno."
+  },
+  "dashboard": {
+    "title": "Administracija",
+    "signedInAs": "Prijavljen: {{email}}",
+    "logout": "Odjava",
+    "logoutError": "Odjava nije uspjela. Pokušaj ponovno.",
+    "heading": "Upravljanje trgovinom",
+    "description": "Administratorska prijava je aktivna. Upravljanje proizvodima i zahtjevima za ponudu dodat ćemo u sljedećim koracima."
+  }
+}

@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 
+import { AuthProvider } from './auth/AuthProvider';
+import RequireAdmin from './auth/RequireAdmin';
+
 import ScrollManager from './components/ScrollManager';
 import PublicLayout from './layouts/PublicLayout';
 
@@ -11,6 +14,9 @@ import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+
+import AdminLoginPage from './pages/admin/AdminLoginPage';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 
 function NotFoundRedirect() {
   useEffect(() => {
@@ -24,29 +30,65 @@ function NotFoundRedirect() {
 
 function App() {
   return (
-    <>
+    <AuthProvider>
       <ScrollManager />
 
       <Routes>
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/"
+            element={<HomePage />}
+          />
 
-          <Route path="/collection" element={<ProductsPage />} />
+          <Route
+            path="/collection"
+            element={<ProductsPage />}
+          />
 
-          <Route path="/collection/:id" element={<ProductDetailsPage />} />
+          <Route
+            path="/collection/:id"
+            element={<ProductDetailsPage />}
+          />
 
-          <Route path="/cart" element={<CartPage />} />
+          <Route
+            path="/cart"
+            element={<CartPage />}
+          />
 
-          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route
+            path="/checkout"
+            element={<CheckoutPage />}
+          />
 
-          <Route path="/about" element={<AboutPage />} />
+          <Route
+            path="/about"
+            element={<AboutPage />}
+          />
 
-          <Route path="/contact" element={<ContactPage />} />
+          <Route
+            path="/contact"
+            element={<ContactPage />}
+          />
         </Route>
 
-        <Route path="*" element={<NotFoundRedirect />} />
+        <Route
+          path="/admin/login"
+          element={<AdminLoginPage />}
+        />
+
+        <Route element={<RequireAdmin />}>
+          <Route
+            path="/admin"
+            element={<AdminDashboardPage />}
+          />
+        </Route>
+
+        <Route
+          path="*"
+          element={<NotFoundRedirect />}
+        />
       </Routes>
-    </>
+    </AuthProvider>
   );
 }
 

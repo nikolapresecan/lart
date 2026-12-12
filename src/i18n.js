@@ -8,6 +8,8 @@ import order from './locales/hr/order.json';
 import about from './locales/hr/about.json';
 import contact from './locales/hr/contact.json';
 
+import admin from './locales/hr/admin.json';
+
 i18n.use(initReactI18next).init({
   lng: 'hr',
   fallbackLng: 'hr',
@@ -20,6 +22,7 @@ i18n.use(initReactI18next).init({
       order,
       about,
       contact,
+      admin,
     },
   },
   interpolation: {
