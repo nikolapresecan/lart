@@ -15,12 +15,26 @@
     "resetSuccess": "Ako račun postoji, poslana je poruka s uputama za promjenu lozinke.",
     "resetError": "Zahtjev za promjenu lozinke nije uspio. Pokušaj ponovno."
   },
-  "dashboard": {
-    "title": "Administracija",
+  "layout": {
+    "menu": "Izbornik",
+    "navigationLabel": "Administracijska navigacija",
     "signedInAs": "Prijavljen: {{email}}",
     "logout": "Odjava",
-    "logoutError": "Odjava nije uspjela. Pokušaj ponovno.",
+    "loggingOut": "Odjavljivanje...",
+    "logoutError": "Odjava nije uspjela. Pokušaj ponovno."
+  },
+  "navigation": {
+    "dashboard": "Početna",
+    "categories": "Kategorije",
+    "products": "Proizvodi",
+    "inquiries": "Zahtjevi za narudžbu",
+    "settings": "Postavke"
+  },
+  "dashboard": {
     "heading": "Upravljanje trgovinom",
-    "description": "Administratorska prijava je aktivna. Upravljanje proizvodima i zahtjevima za ponudu dodat ćemo u sljedećim koracima."
+    "description": "Upravljaj kategorijama, proizvodima i zahtjevima za narudžbu."
+  },
+  "placeholder": {
+    "description": "Ova funkcionalnost još nije implementirana."
   }
 }

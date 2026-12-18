@@ -9,7 +9,7 @@ import {
   signOut,
 } from 'firebase/auth';
 
-import { useAuth } from '../../auth/AuthProvider';
+import { useAuth } from '../../auth/AuthContext';
 import { auth } from '../../firebase/firebase';
 
 import '../../styles/Admin.css';

@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
-import { useAuth } from './AuthProvider';
+import { useAuth } from './AuthContext';
 
 function RequireAdmin() {
   const { t } = useTranslation('admin');

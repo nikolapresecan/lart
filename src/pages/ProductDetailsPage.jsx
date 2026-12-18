@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import { getProductById } from '../data/products';
+import { formatPrice } from '../utils/formatPrice';
+import { CART_STORAGE_KEY } from '../utils/cartStorage';
 
 import '../styles/ProductDetailsPage.css';
-import { formatPrice } from '../utils/formatPrice';
 
-function ProductDetailsPage() {
+function ProductDetails({ product }) {
   const { t } = useTranslation('products');
-  const { id } = useParams();
-
-  const product = getProductById(id);
 
   const [activeImage, setActiveImage] = useState(0);
   const [slide, setSlide] = useState(null);
@@ -25,46 +23,23 @@ function ProductDetailsPage() {
   const images = product?.images || [];
   const selectedImage = images[activeImage] || images[0];
 
-  useEffect(() => {
-    setActiveImage(0);
-    setSlide(null);
-    setQuantity(1);
-    setCustomization('');
-    setMessage('');
-    setError('');
-    swipeStart.current = null;
-  }, [id]);
-
   const goToImage = (index, direction) => {
-    if (
-      images.length <= 1 ||
-      slide !== null ||
-      index === activeImage
-    ) {
+    if (images.length <= 1 || slide !== null || index === activeImage) {
       return;
     }
 
-    if (
-      window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-    ) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setActiveImage(index);
       return;
     }
 
-    setSlide({
-      index,
-      direction,
-    });
+    setSlide({ index, direction });
   };
 
   const changeImage = (direction) => {
     if (images.length <= 1) return;
 
-    const nextIndex =
-      (activeImage + direction + images.length) %
-      images.length;
+    const nextIndex = (activeImage + direction + images.length) % images.length;
 
     goToImage(nextIndex, direction);
   };
@@ -72,18 +47,10 @@ function ProductDetailsPage() {
   const selectImage = (index) => {
     if (index === activeImage || slide !== null) return;
 
-    const forward =
-      (index - activeImage + images.length) %
-      images.length;
+    const forward = (index - activeImage + images.length) % images.length;
+    const backward = (activeImage - index + images.length) % images.length;
 
-    const backward =
-      (activeImage - index + images.length) %
-      images.length;
-
-    goToImage(
-      index,
-      forward <= backward ? 1 : -1
-    );
+    goToImage(index, forward <= backward ? 1 : -1);
   };
 
   const handleSlideEnd = (event) => {
@@ -100,18 +67,11 @@ function ProductDetailsPage() {
   };
 
   const handlePointerDown = (event) => {
-    if (
-      images.length <= 1 ||
-      slide !== null ||
-      !event.isPrimary
-    ) {
+    if (images.length <= 1 || slide !== null || !event.isPrimary) {
       return;
     }
 
-    if (
-      event.pointerType === 'mouse' &&
-      event.button !== 0
-    ) {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
       return;
     }
 
@@ -121,9 +81,7 @@ function ProductDetailsPage() {
       y: event.clientY,
     };
 
-    event.currentTarget.setPointerCapture(
-      event.pointerId
-    );
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerUp = (event) => {
@@ -137,24 +95,14 @@ function ProductDetailsPage() {
     const differenceX = start.x - event.clientX;
     const differenceY = start.y - event.clientY;
 
-    const isDesktop = window.matchMedia(
-      '(min-width: 768px)'
-    ).matches;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
 
     if (isDesktop) {
-      if (
-        Math.abs(differenceY) >= 45 &&
-        Math.abs(differenceY) >
-          Math.abs(differenceX) * 1.2
-      ) {
+      if (Math.abs(differenceY) >= 45 && Math.abs(differenceY) > Math.abs(differenceX) * 1.2) {
         changeImage(differenceY > 0 ? 1 : -1);
       }
     } else {
-      if (
-        Math.abs(differenceX) >= 45 &&
-        Math.abs(differenceX) >
-          Math.abs(differenceY) * 1.2
-      ) {
+      if (Math.abs(differenceX) >= 45 && Math.abs(differenceX) > Math.abs(differenceY) * 1.2) {
         changeImage(differenceX > 0 ? 1 : -1);
       }
     }
@@ -167,9 +115,7 @@ function ProductDetailsPage() {
   const handleGalleryKeyDown = (event) => {
     if (images.length <= 1 || slide !== null) return;
 
-    const isDesktop = window.matchMedia(
-      '(min-width: 768px)'
-    ).matches;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
 
     if (isDesktop) {
       if (event.key === 'ArrowUp') {
@@ -195,9 +141,7 @@ function ProductDetailsPage() {
   };
 
   const changeQuantity = (amount) => {
-    setQuantity((current) =>
-      Math.max(1, Math.min(99, current + amount))
-    );
+    setQuantity((current) => Math.max(1, Math.min(99, current + amount)));
 
     setMessage('');
     setError('');
@@ -207,29 +151,17 @@ function ProductDetailsPage() {
     if (!product?.available) return;
 
     try {
-      const storageKey = 'lart-demo-cart';
+      const storedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+      const cart = Array.isArray(storedCart) ? storedCart : [];
 
-      const storedCart = JSON.parse(
-        localStorage.getItem(storageKey) || '[]'
-      );
-
-      const cart = Array.isArray(storedCart)
-        ? storedCart
-        : [];
-
-      const note = product.customizable
-        ? customization.trim()
-        : '';
+      const note = product.customizable ? customization.trim() : '';
 
       const existingItem = cart.find(
-        (item) =>
-          item.productId === product.id &&
-          item.customization === note
+        (item) => item.productId === product.id && item.customization === note
       );
 
       if (existingItem) {
-        const currentQuantity =
-          Number(existingItem.quantity) || 0;
+        const currentQuantity = Number(existingItem.quantity) || 0;
 
         if (currentQuantity + quantity > 99) {
           setError(t('details.quantityLimit'));
@@ -237,8 +169,7 @@ function ProductDetailsPage() {
           return;
         }
 
-        existingItem.quantity =
-          currentQuantity + quantity;
+        existingItem.quantity = currentQuantity + quantity;
       } else {
         cart.push({
           productId: product.id,
@@ -247,14 +178,9 @@ function ProductDetailsPage() {
         });
       }
 
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify(cart)
-      );
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
 
-      window.dispatchEvent(
-        new Event('lart-cart-updated')
-      );
+      window.dispatchEvent(new Event('lart-cart-updated'));
 
       setMessage(t('details.cartAdded'));
       setError('');
@@ -268,18 +194,11 @@ function ProductDetailsPage() {
     return (
       <section className="lart-section">
         <div className="lart-container text-center">
-          <h1 className="lart-section-title">
-            {t('details.notFoundTitle')}
-          </h1>
+          <h1 className="lart-section-title">{t('details.notFoundTitle')}</h1>
 
-          <p className="lart-section-description">
-            {t('details.notFoundDescription')}
-          </p>
+          <p className="lart-section-description">{t('details.notFoundDescription')}</p>
 
-          <Link
-            to="/collection"
-            className="lart-btn lart-btn-primary"
-          >
+          <Link to="/collection" className="lart-btn lart-btn-primary">
             {t('details.backToCollection')}
           </Link>
         </div>
@@ -287,58 +206,36 @@ function ProductDetailsPage() {
     );
   }
 
-  const previousImage =
-    images[
-      slide?.direction === -1
-        ? slide.index
-        : (activeImage - 1 + images.length) %
-          images.length
-    ];
+  const previousImage = images[
+    slide?.direction === -1
+      ? slide.index
+      : (activeImage - 1 + images.length) % images.length
+  ];
 
-  const nextImage =
-    images[
-      slide?.direction === 1
-        ? slide.index
-        : (activeImage + 1) % images.length
-    ];
+  const nextImage = images[
+    slide?.direction === 1
+      ? slide.index
+      : (activeImage + 1) % images.length
+  ];
 
   return (
     <div className="lart-details-page">
       <div className="lart-container">
-        <nav
-          className="lart-details-breadcrumb"
-          aria-label={t('details.breadcrumbAria')}
-        >
-          <Link to="/">
-            {t('details.home')}
-          </Link>
+        <nav className="lart-details-breadcrumb" aria-label={t('details.breadcrumbAria')}>
+          <Link to="/">{t('details.home')}</Link>
 
-          <i
-            className="bi bi-chevron-right"
-            aria-hidden="true"
-          />
+          <i className="bi bi-chevron-right" aria-hidden="true" />
 
-          <Link to="/collection">
-            {t('details.collection')}
-          </Link>
+          <Link to="/collection">{t('details.collection')}</Link>
 
-          <i
-            className="bi bi-chevron-right"
-            aria-hidden="true"
-          />
+          <i className="bi bi-chevron-right" aria-hidden="true" />
 
           <span>{product.name}</span>
         </nav>
 
         <div className="lart-details-grid">
           <div className="lart-details-gallery">
-            <div
-              className={`lart-details-gallery-layout ${
-                images.length > 1
-                  ? 'has-thumbnails'
-                  : ''
-              }`}
-            >
+            <div className={`lart-details-gallery-layout ${images.length > 1 ? 'has-thumbnails' : ''}`}>
               <div
                 className="lart-details-stage"
                 role="region"
@@ -347,9 +244,7 @@ function ProductDetailsPage() {
                   current: activeImage + 1,
                   total: images.length,
                 })}
-                tabIndex={
-                  images.length > 1 ? 0 : undefined
-                }
+                tabIndex={images.length > 1 ? 0 : undefined}
                 onKeyDown={handleGalleryKeyDown}
                 onPointerDown={handlePointerDown}
                 onPointerUp={handlePointerUp}
@@ -358,35 +253,17 @@ function ProductDetailsPage() {
               >
                 {images.length > 1 ? (
                   <div
-                    className={`lart-details-image-track ${
-                      slide
-                        ? slide.direction > 0
-                          ? 'is-next'
-                          : 'is-prev'
-                        : ''
-                    }`}
+                    className={`lart-details-image-track ${slide ? (slide.direction > 0 ? 'is-next' : 'is-prev') : ''}`}
                     onTransitionEnd={handleSlideEnd}
                   >
-                    {[
-                      previousImage,
-                      images[activeImage],
-                      nextImage,
-                    ].map((image, index) => (
-                      <div
-                        key={index}
-                        className="lart-details-image-slide"
-                        aria-hidden={index !== 1}
-                      >
+                    {[previousImage, images[activeImage], nextImage].map((image, index) => (
+                      <div key={index} className="lart-details-image-slide" aria-hidden={index !== 1}>
                         <img
                           src={image}
-                          alt={
-                            index === 1
-                              ? t('details.photoAlt', {
-                                  name: product.name,
-                                  current: activeImage + 1,
-                                })
-                              : ''
-                          }
+                          alt={index === 1 ? t('details.photoAlt', {
+                            name: product.name,
+                            current: activeImage + 1,
+                          }) : ''}
                           className="lart-details-stage-image"
                           draggable={false}
                           decoding="async"
@@ -408,36 +285,17 @@ function ProductDetailsPage() {
               </div>
 
               {images.length > 1 && (
-                <div
-                  className="lart-details-thumbnails"
-                  role="group"
-                  aria-label={t('details.photosLabel')}
-                >
+                <div className="lart-details-thumbnails" role="group" aria-label={t('details.photosLabel')}>
                   {images.map((image, index) => (
                     <button
                       key={`${product.id}-${index}`}
                       type="button"
-                      className={`lart-details-thumbnail ${
-                        (slide?.index ?? activeImage) ===
-                        index
-                          ? 'active'
-                          : ''
-                      }`}
+                      className={`lart-details-thumbnail ${(slide?.index ?? activeImage) === index ? 'active' : ''}`}
                       onClick={() => selectImage(index)}
-                      aria-label={t('details.showPhoto', {
-                        number: index + 1,
-                      })}
-                      aria-pressed={
-                        (slide?.index ?? activeImage) ===
-                        index
-                      }
+                      aria-label={t('details.showPhoto', { number: index + 1 })}
+                      aria-pressed={(slide?.index ?? activeImage) === index}
                     >
-                      <img
-                        src={image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <img src={image} alt="" loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>
@@ -446,57 +304,33 @@ function ProductDetailsPage() {
           </div>
 
           <div className="lart-details-info">
-            <span className="lart-details-eyebrow">
-              {t('details.eyebrow')}
-            </span>
+            <span className="lart-details-eyebrow">{t('details.eyebrow')}</span>
 
-            <h1 className="lart-details-title">
-              {product.name}
-            </h1>
+            <h1 className="lart-details-title">{product.name}</h1>
 
-            <p className="lart-details-price">
-              {formatPrice(product.price)}
-            </p>
+            <p className="lart-details-price">{formatPrice(product.price)}</p>
 
-            <p className="lart-details-description">
-              {product.description}
-            </p>
+            <p className="lart-details-description">{product.description}</p>
 
             <div className="lart-details-availability">
-              <span
-                className={`lart-details-status-dot ${
-                  product.available ? 'available' : ''
-                }`}
-              />
+              <span className={`lart-details-status-dot ${product.available ? 'available' : ''}`} />
 
-              {product.available
-                ? t('details.available')
-                : t('details.unavailable')}
+              {product.available ? t('details.available') : t('details.unavailable')}
             </div>
 
             {product.customizable && (
               <div className="lart-details-customization">
                 <div className="lart-details-customization-heading">
-                  <i
-                    className="bi bi-stars"
-                    aria-hidden="true"
-                  />
+                  <i className="bi bi-stars" aria-hidden="true" />
 
-                  <h2>
-                    {t('details.customizationTitle')}
-                  </h2>
+                  <h2>{t('details.customizationTitle')}</h2>
                 </div>
 
-                <p>
-                  {t('details.customizationDescription')}
-                </p>
+                <p>{t('details.customizationDescription')}</p>
 
                 <label htmlFor="customization">
                   {t('details.customizationLabel')}
-                  <span>
-                    {' '}
-                    {t('details.optional')}
-                  </span>
+                  <span> {t('details.optional')}</span>
                 </label>
 
                 <textarea
@@ -508,9 +342,7 @@ function ProductDetailsPage() {
                     setMessage('');
                     setError('');
                   }}
-                  placeholder={t(
-                    'details.customizationPlaceholder'
-                  )}
+                  placeholder={t('details.customizationPlaceholder')}
                   maxLength={500}
                   rows={3}
                 />
@@ -519,41 +351,27 @@ function ProductDetailsPage() {
 
             <div className="lart-details-purchase">
               <div className="lart-details-quantity">
-                <label>
-                  {t('details.quantity')}
-                </label>
+                <label>{t('details.quantity')}</label>
 
                 <div className="lart-quantity-control">
                   <button
                     type="button"
                     onClick={() => changeQuantity(-1)}
                     disabled={quantity === 1}
-                    aria-label={t(
-                      'details.decreaseQuantity'
-                    )}
+                    aria-label={t('details.decreaseQuantity')}
                   >
-                    <i
-                      className="bi bi-dash"
-                      aria-hidden="true"
-                    />
+                    <i className="bi bi-dash" aria-hidden="true" />
                   </button>
 
-                  <span aria-live="polite">
-                    {quantity}
-                  </span>
+                  <span aria-live="polite">{quantity}</span>
 
                   <button
                     type="button"
                     onClick={() => changeQuantity(1)}
                     disabled={quantity === 99}
-                    aria-label={t(
-                      'details.increaseQuantity'
-                    )}
+                    aria-label={t('details.increaseQuantity')}
                   >
-                    <i
-                      className="bi bi-plus"
-                      aria-hidden="true"
-                    />
+                    <i className="bi bi-plus" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -564,75 +382,56 @@ function ProductDetailsPage() {
                 onClick={handleAddToCart}
                 disabled={!product.available}
               >
-                <i
-                  className="bi bi-bag-plus"
-                  aria-hidden="true"
-                />
+                <i className="bi bi-bag-plus" aria-hidden="true" />
 
                 {t('details.addToCart')}
               </button>
             </div>
 
             {message && (
-              <div
-                className="lart-details-message"
-                role="status"
-              >
-                <i
-                  className="bi bi-check-circle"
-                  aria-hidden="true"
-                />
-
+              <div className="lart-details-message" role="status">
+                <i className="bi bi-check-circle" aria-hidden="true" />
                 {message}
               </div>
             )}
 
             {error && (
-              <div
-                className="lart-details-error"
-                role="alert"
-              >
+              <div className="lart-details-error" role="alert">
                 {error}
               </div>
             )}
 
             <div className="lart-details-order-note">
-              <i
-                className="bi bi-info-circle"
-                aria-hidden="true"
-              />
+              <i className="bi bi-info-circle" aria-hidden="true" />
 
-              <p>
-                {t('details.orderNote')}
-              </p>
+              <p>{t('details.orderNote')}</p>
             </div>
 
             <div className="lart-details-benefits">
               <span>
-                <i
-                  className="bi bi-heart"
-                  aria-hidden="true"
-                />
+                <i className="bi bi-heart" aria-hidden="true" />
                 {t('details.benefitHandmade')}
               </span>
 
               <span>
-                <i
-                  className="bi bi-envelope"
-                  aria-hidden="true"
-                />
+                <i className="bi bi-envelope" aria-hidden="true" />
                 {t('details.benefitEmail')}
               </span>
             </div>
 
-            <p className="lart-details-demo-notice">
-              {t('details.demoNotice')}
-            </p>
+            <p className="lart-details-demo-notice">{t('details.demoNotice')}</p>
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+function ProductDetailsPage() {
+  const { id } = useParams();
+  const product = getProductById(id);
+
+  return <ProductDetails key={id} product={product} />;
 }
 
 export default ProductDetailsPage;

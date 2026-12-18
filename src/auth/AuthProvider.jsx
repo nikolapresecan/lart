@@ -1,20 +1,8 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { getIdTokenResult, onIdTokenChanged, reload } from 'firebase/auth';
 
-import {
-  getIdTokenResult,
-  onIdTokenChanged,
-  reload,
-} from 'firebase/auth';
-
+import { AuthContext } from './AuthContext';
 import { auth } from '../firebase/firebase';
-
-const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState({
@@ -27,59 +15,47 @@ export function AuthProvider({ children }) {
     let active = true;
     let requestId = 0;
 
-    const unsubscribe = onIdTokenChanged(
-      auth,
-      async (user) => {
-        const currentRequest = ++requestId;
+    const unsubscribe = onIdTokenChanged(auth, async (user) => {
+      const currentRequest = ++requestId;
 
-        if (!user) {
-          if (active && currentRequest === requestId) {
-            setSession({
-              user: null,
-              isAdmin: false,
-              loading: false,
-            });
-          }
-
-          return;
+      if (!user) {
+        if (active && currentRequest === requestId) {
+          setSession({
+            user: null,
+            isAdmin: false,
+            loading: false,
+          });
         }
 
-        setSession({
-          user: null,
-          isAdmin: false,
-          loading: true,
-        });
+        return;
+      }
 
-        try {
-          const result = await getIdTokenResult(user);
+      setSession({
+        user: null,
+        isAdmin: false,
+        loading: true,
+      });
 
-          if (
-            active &&
-            currentRequest === requestId &&
-            auth.currentUser?.uid === user.uid
-          ) {
-            setSession({
-              user,
-              isAdmin:
-                user.emailVerified === true &&
-                result.claims.admin === true,
-              loading: false,
-            });
-          }
-        } catch {
-          if (
-            active &&
-            currentRequest === requestId
-          ) {
-            setSession({
-              user: null,
-              isAdmin: false,
-              loading: false,
-            });
-          }
+      try {
+        const result = await getIdTokenResult(user);
+
+        if (active && currentRequest === requestId && auth.currentUser?.uid === user.uid) {
+          setSession({
+            user,
+            isAdmin: user.emailVerified === true && result.claims.admin === true,
+            loading: false,
+          });
+        }
+      } catch {
+        if (active && currentRequest === requestId) {
+          setSession({
+            user: null,
+            isAdmin: false,
+            loading: false,
+          });
         }
       }
-    );
+    });
 
     return () => {
       active = false;
@@ -104,18 +80,13 @@ export function AuthProvider({ children }) {
     try {
       await reload(user);
 
-      const result = await getIdTokenResult(
-        user,
-        true
-      );
+      const result = await getIdTokenResult(user, true);
 
       if (auth.currentUser?.uid !== user.uid) {
         return false;
       }
 
-      const isAdmin =
-        user.emailVerified === true &&
-        result.claims.admin === true;
+      const isAdmin = user.emailVerified === true && result.claims.admin === true;
 
       setSession({
         user,
@@ -138,25 +109,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider
-      value={{
-        ...session,
-        refreshSession,
-      }}
-    >
+    <AuthContext.Provider value={{ ...session, refreshSession }}>
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error(
-      'useAuth must be used within AuthProvider'
-    );
-  }
-
-  return context;
 }
