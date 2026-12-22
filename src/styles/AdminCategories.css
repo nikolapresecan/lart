@@ -1,0 +1,577 @@
+.lart-admin-category-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.lart-admin-category-toolbar .lart-admin-page-title {
+  margin: 0;
+}
+
+.lart-admin-category-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #e8dfdd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #292525;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.lart-admin-category-button:hover:not(:disabled) {
+  background: #fcf2f1;
+}
+
+.lart-admin-category-button.is-primary {
+  border-color: #e5adac;
+  background: #e5adac;
+  font-weight: 600;
+}
+
+.lart-admin-category-button.is-primary:hover:not(:disabled) {
+  background: #d99f9e;
+}
+
+.lart-admin-category-button.is-add-child {
+  background: #fcf8f7;
+}
+
+.lart-admin-category-button.is-add-child:hover:not(:disabled) {
+  background: #fcf2f1;
+}
+
+.lart-admin-category-button.is-danger {
+  color: #b42318;
+}
+
+.lart-admin-category-button.is-danger:hover:not(:disabled) {
+  background: #fdf2f2;
+}
+
+.lart-admin-category-button.is-danger-solid {
+  border-color: #b42318;
+  background: #b42318;
+  color: #ffffff;
+}
+
+.lart-admin-category-button.is-danger-solid:hover:not(:disabled) {
+  background: #941b13;
+}
+
+.lart-admin-category-button.is-icon {
+  width: 36px;
+  min-height: 34px;
+  padding: 5px;
+}
+
+.lart-admin-category-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lart-admin-category-button:focus-visible {
+  outline: 2px solid #b98080;
+  outline-offset: 2px;
+}
+
+.lart-admin-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lart-admin-category-group {
+  padding: 18px;
+  border: 1px solid #f0e5e3;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.lart-admin-category-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "info actions";
+  align-items: center;
+  gap: 16px;
+}
+
+.lart-admin-category-row.has-order {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "order info actions";
+}
+
+.lart-admin-category-order {
+  grid-area: order;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lart-admin-category-info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.lart-admin-category-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #292525;
+  overflow-wrap: anywhere;
+}
+
+.lart-admin-category-name > i {
+  flex-shrink: 0;
+  color: #b98080;
+  font-size: 20px;
+}
+
+.lart-admin-category-name > strong {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lart-admin-category-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.lart-admin-category-status {
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.lart-admin-category-status.is-visible {
+  background: #eaf5ee;
+  color: #376d53;
+}
+
+.lart-admin-category-status.is-hidden {
+  background: #f2eeee;
+  color: #777777;
+}
+
+.lart-admin-category-count {
+  color: #777777;
+  font-size: 13px;
+}
+
+.lart-admin-category-description {
+  margin: 8px 0 0;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lart-admin-category-actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lart-admin-category-children {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0 0 20px;
+  padding: 16px 0 0 18px;
+  border-top: 1px solid #f0e5e3;
+  border-left: 2px solid #e5adac;
+}
+
+.lart-admin-category-children .lart-admin-category-name > strong {
+  font-size: 15px;
+}
+
+.lart-admin-category-children .lart-admin-category-row + .lart-admin-category-row {
+  padding-top: 14px;
+  border-top: 1px solid #f0e5e3;
+}
+
+.lart-admin-category-empty {
+  padding: 48px 24px;
+  border: 1px solid #f0e5e3;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.lart-admin-category-empty > i {
+  color: #b98080;
+  font-size: 44px;
+}
+
+.lart-admin-category-empty h2 {
+  margin: 16px 0 8px;
+  color: #292525;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.lart-admin-category-empty p {
+  margin: 0;
+  color: #777777;
+}
+
+.lart-admin-placeholder .lart-admin-category-button {
+  margin-top: 16px;
+}
+
+.lart-admin-category-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  padding: 30px;
+  border: 1px solid #f0e5e3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.lart-admin-category-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lart-admin-category-form .lart-admin-field select,
+.lart-admin-category-form .lart-admin-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #292525;
+}
+
+.lart-admin-category-form .lart-admin-field select:focus,
+.lart-admin-category-form .lart-admin-field textarea:focus {
+  outline: 2px solid #e5adac;
+  outline-offset: 2px;
+}
+
+.lart-admin-category-form .lart-admin-field select:disabled {
+  background: #f7f5f5;
+  color: #777777;
+}
+
+.lart-admin-category-form textarea {
+  resize: vertical;
+}
+
+.lart-admin-category-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: #292525;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lart-admin-category-checkbox input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: #b98080;
+}
+
+.lart-admin-category-help {
+  margin: 8px 0 0;
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lart-admin-category-form-actions,
+.lart-admin-category-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.lart-admin-category-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #f0e5e3;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #292525;
+}
+
+.lart-admin-category-dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.lart-admin-category-dialog h2 {
+  margin-bottom: 16px;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.lart-admin-category-dialog p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .lart-admin-category-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "info"
+      "actions";
+  }
+
+  .lart-admin-category-row.has-order {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "info order"
+      "actions actions";
+  }
+
+  .lart-admin-category-order {
+    align-self: start;
+    flex-direction: row;
+  }
+
+  .lart-admin-category-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .lart-admin-category-toolbar {
+    margin-bottom: 20px;
+  }
+
+  .lart-admin-category-toolbar .is-primary {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .lart-admin-category-button {
+    min-height: 44px;
+  }
+
+  .lart-admin-category-button.is-icon {
+    width: 42px;
+    min-height: 44px;
+  }
+
+  .lart-admin-category-list {
+    gap: 12px;
+  }
+
+  .lart-admin-category-group {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .lart-admin-category-row {
+    gap: 14px;
+  }
+
+  .lart-admin-category-name {
+    gap: 8px;
+  }
+
+  .lart-admin-category-meta {
+    margin-top: 7px;
+  }
+
+  .lart-admin-category-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lart-admin-category-actions .is-add-child {
+    grid-column: 1 / -1;
+  }
+
+  .lart-admin-category-actions > button {
+    width: 100%;
+    padding: 8px 10px;
+  }
+
+  .lart-admin-category-children {
+    gap: 10px;
+    margin: 16px 0 0 4px;
+    padding: 12px 0 0 10px;
+  }
+
+  .lart-admin-category-children .lart-admin-category-row {
+    padding: 12px;
+    border: 1px solid #f0e5e3;
+    border-radius: 10px;
+    background: #fcf8f7;
+  }
+
+  .lart-admin-category-children .lart-admin-category-row + .lart-admin-category-row {
+    padding-top: 12px;
+  }
+
+  .lart-admin-category-form {
+    padding: 20px;
+  }
+
+  .lart-admin-category-form input[type='text'],
+  .lart-admin-category-form select,
+  .lart-admin-category-form textarea {
+    font-size: 16px;
+  }
+
+  .lart-admin-category-form-actions,
+  .lart-admin-category-dialog-actions {
+    gap: 10px;
+  }
+
+  .lart-admin-category-form-actions > button,
+  .lart-admin-category-dialog-actions > button {
+    flex: 1;
+  }
+
+  .lart-admin-category-dialog {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .lart-admin-category-toolbar .is-primary {
+    width: 100%;
+  }
+
+  .lart-admin-category-group {
+    padding: 12px;
+  }
+
+  .lart-admin-category-order {
+    gap: 4px;
+  }
+
+  .lart-admin-category-button.is-icon {
+    width: 36px;
+  }
+
+  .lart-admin-category-form {
+    padding: 16px;
+  }
+}
+
+.lart-admin-category-button {
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #f4f3f2;
+  color: #393434;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.lart-admin-category-button i {
+  font-size: 15px;
+}
+
+.lart-admin-category-button:hover:not(:disabled) {
+  background: #eae8e6;
+}
+
+.lart-admin-category-button.is-primary {
+  background: #e5adac;
+  color: #422e2e;
+  box-shadow: 0 2px 6px rgba(185, 128, 128, 0.15);
+}
+
+.lart-admin-category-button.is-primary:hover:not(:disabled) {
+  background: #d99f9e;
+}
+
+.lart-admin-category-button.is-add-child {
+  background: #eaf4f6;
+  color: #315d68;
+}
+
+.lart-admin-category-button.is-add-child:hover:not(:disabled) {
+  background: #d5eaef;
+}
+
+.lart-admin-category-button.is-danger {
+  background: #fdf0ef;
+  color: #b94a48;
+}
+
+.lart-admin-category-button.is-danger:hover:not(:disabled) {
+  background: #f8dedd;
+}
+
+.lart-admin-category-button.is-danger-solid {
+  background: #b94a48;
+  color: #ffffff;
+}
+
+.lart-admin-category-button.is-danger-solid:hover:not(:disabled) {
+  background: #a53d3b;
+}
+
+.lart-admin-category-button.is-icon {
+  padding: 0;
+  border-radius: 10px;
+  background: #f4f3f2;
+}
+
+.lart-admin-category-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.lart-admin-category-button:focus-visible {
+  outline: 2px solid #b98080;
+  outline-offset: 3px;
+}
+
+.lart-admin-category-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .lart-admin-category-button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lart-admin-category-button {
+    transition: none;
+  }
+}

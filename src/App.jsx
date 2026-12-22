@@ -19,6 +19,8 @@ import ContactPage from './pages/ContactPage';
 
 import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
+import AdminCategoryFormPage from './pages/admin/AdminCategoryFormPage';
 import AdminPlaceholderPage from './pages/admin/AdminPlaceholderPage';
 
 function NotFoundRedirect() {
@@ -50,7 +52,9 @@ function App() {
         <Route element={<RequireAdmin />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboardPage />} />
-            <Route path="categories" element={<AdminPlaceholderPage titleKey="navigation.categories" />} />
+            <Route path="categories" element={<AdminCategoriesPage />} />
+            <Route path="categories/new" element={<AdminCategoryFormPage />} />
+            <Route path="categories/:categoryId/edit" element={<AdminCategoryFormPage />} />
             <Route path="products" element={<AdminPlaceholderPage titleKey="navigation.products" />} />
             <Route path="inquiries" element={<AdminPlaceholderPage titleKey="navigation.inquiries" />} />
             <Route path="settings" element={<AdminPlaceholderPage titleKey="navigation.settings" />} />

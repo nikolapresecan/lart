@@ -5,27 +5,18 @@ import { useAuth } from './AuthContext';
 
 function RequireAdmin() {
   const { t } = useTranslation('admin');
-
   const { user, isAdmin, loading } = useAuth();
 
   if (loading) {
     return (
-      <main
-        className="lart-admin-loading"
-        role="status"
-      >
+      <main className="lart-admin-loading" role="status">
         {t('loading')}
       </main>
     );
   }
 
   if (!user || !isAdmin) {
-    return (
-      <Navigate
-        to="/admin/login"
-        replace
-      />
-    );
+    return <Navigate to="/admin/login" replace />;
   }
 
   return <Outlet />;

@@ -36,5 +36,61 @@
   },
   "placeholder": {
     "description": "Ova funkcionalnost još nije implementirana."
+  },
+  "categories": {
+    "newTitle": "Nova kategorija",
+    "newSubcategoryTitle": "Nova potkategorija",
+    "editTitle": "Uredi kategoriju",
+    "editSubcategoryTitle": "Uredi potkategoriju",
+    "emptyTitle": "Nema kategorija",
+    "emptyDescription": "Dodaj prvu kategoriju za organizaciju proizvoda.",
+    "childCount": "Potkategorije: {{count}}",
+    "visible": "Vidljiva",
+    "hidden": "Skrivena",
+    "hiddenByParent": "Skrivena zbog nadređene kategorije",
+    "actions": {
+      "addCategory": "Dodaj kategoriju",
+      "addSubcategory": "Dodaj potkategoriju",
+      "edit": "Uredi",
+      "delete": "Obriši",
+      "deleting": "Brisanje...",
+      "save": "Spremi",
+      "saving": "Spremanje...",
+      "cancel": "Odustani",
+      "moveUp": "Pomakni gore",
+      "moveDown": "Pomakni dolje",
+      "retry": "Pokušaj ponovno",
+      "back": "Povratak na kategorije"
+    },
+    "form": {
+      "name": "Naziv",
+      "parent": "Nadređena kategorija",
+      "noParent": "Bez nadređene kategorije",
+      "description": "Opis (nije obavezan)",
+      "active": "Vidljiva u javnoj trgovini",
+      "hiddenParentNotice": "Potkategorija neće biti javno vidljiva dok je nadređena kategorija skrivena."
+    },
+    "deleteDialog": {
+      "title": "Brisanje kategorije",
+      "description": "Želiš li trajno obrisati kategoriju „{{name}}”?"
+    },
+    "messages": {
+      "created": "Kategorija je uspješno dodana.",
+      "updated": "Kategorija je uspješno uređena.",
+      "deleted": "Kategorija je uspješno obrisana.",
+      "reordered": "Redoslijed kategorija je spremljen."
+    },
+    "errors": {
+      "load": "Učitavanje kategorija nije uspjelo.",
+      "save": "Spremanje kategorije nije uspjelo.",
+      "delete": "Brisanje kategorije nije uspjelo.",
+      "reorder": "Promjena redoslijeda nije uspjela.",
+      "nameRequired": "Unesi naziv kategorije.",
+      "duplicateName": "Kategorija s tim nazivom već postoji na ovoj razini.",
+      "notFound": "Kategorija nije pronađena.",
+      "parentNotFound": "Nadređena kategorija nije pronađena.",
+      "hasChildren": "Kategorija sadrži potkategorije.",
+      "cannotMoveParent": "Kategorija koja ima potkategorije ne može postati potkategorija."
+    }
   }
 }
