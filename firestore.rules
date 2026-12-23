@@ -14,6 +14,11 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    match /products/{productId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

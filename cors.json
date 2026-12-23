@@ -1,0 +1,13 @@
+[
+  {
+    "origin": [
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "https://nikolapresecan.github.io",
+      "https://lart.hr",
+      "https://www.lart.hr"
+    ],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]

@@ -1,0 +1,291 @@
+.lart-admin-product-images {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.lart-admin-product-images-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lart-admin-product-images-header h2,
+.lart-admin-product-images > h2 {
+  margin: 0;
+  color: #292525;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.lart-admin-product-images-header span {
+  display: block;
+  margin-top: 4px;
+  color: #777777;
+  font-size: 13px;
+}
+
+.lart-admin-product-images > .lart-admin-error,
+.lart-admin-product-images > .lart-admin-notice {
+  margin: 14px 0 0;
+}
+
+.lart-admin-product-images-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  margin-top: 18px;
+  padding: 28px 16px;
+  border: 1px dashed #e2d4d2;
+  border-radius: 12px;
+  background: #fcf8f7;
+  text-align: center;
+}
+
+.lart-admin-product-images-empty > i {
+  color: #b98080;
+  font-size: 34px;
+}
+
+.lart-admin-product-images-empty p {
+  margin: 0;
+  color: #777777;
+  font-size: 14px;
+}
+
+.lart-admin-product-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.lart-admin-product-image-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #f0e5e3;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.lart-admin-product-image-preview-wrapper {
+  position: relative;
+}
+
+.lart-admin-product-image-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fcf8f7;
+  color: #b98080;
+}
+
+.lart-admin-product-image-preview > i {
+  font-size: 30px;
+}
+
+.lart-admin-product-image-preview > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lart-admin-product-image-cover {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #e5adac;
+  color: #422e2e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lart-admin-product-image-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px;
+}
+
+.lart-admin-product-image-actions > .lart-admin-category-button.is-icon {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px;
+}
+
+.lart-admin-product-image-actions > .is-add-child {
+  background: #eaf4f6;
+  color: #315d68;
+}
+
+.lart-admin-product-image-actions > .is-add-child:hover:not(:disabled) {
+  background: #d5eaef;
+}
+
+.lart-admin-product-image-actions > .is-danger {
+  background: #fdf0ef;
+  color: #b94a48;
+}
+
+.lart-admin-product-image-actions > .is-danger:hover:not(:disabled) {
+  background: #f8dedd;
+}
+
+.lart-admin-product-image-color {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border-top: 1px solid #f0e5e3;
+  background: #fcf8f7;
+}
+
+.lart-admin-product-image-color > span {
+  color: #665c5b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lart-admin-product-image-color select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #e1d8d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #292525;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.lart-admin-product-image-color select.has-color {
+  border-color: #b7dce5;
+  background: #f0f8fa;
+  color: #315d68;
+}
+
+.lart-admin-product-image-color select:focus-visible {
+  outline: 2px solid #e5adac;
+  outline-offset: 2px;
+}
+
+.lart-admin-product-image-color select:disabled {
+  background: #f1efee;
+  color: #888080;
+  cursor: not-allowed;
+}
+
+.lart-admin-image-progress {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fcf8f7;
+}
+
+.lart-admin-image-progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.lart-admin-image-progress-info strong {
+  color: #292525;
+  font-size: 14px;
+}
+
+.lart-admin-image-progress-info span {
+  color: #777777;
+  font-size: 12px;
+}
+
+.lart-admin-image-progress progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #eadfdd;
+  accent-color: #b98080;
+}
+
+.lart-admin-image-progress progress::-webkit-progress-bar {
+  border-radius: 10px;
+  background: #eadfdd;
+}
+
+.lart-admin-image-progress progress::-webkit-progress-value {
+  border-radius: 10px;
+  background: #b98080;
+}
+
+.lart-admin-image-progress progress::-moz-progress-bar {
+  border-radius: 10px;
+  background: #b98080;
+}
+
+@media (max-width: 767px) {
+  .lart-admin-product-image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lart-admin-product-image-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .lart-admin-product-image-actions > .lart-admin-category-button.is-icon {
+    min-height: 44px;
+  }
+
+  .lart-admin-product-images-header h2,
+  .lart-admin-product-images > h2 {
+    font-size: 21px;
+  }
+
+  .lart-admin-product-image-color {
+    padding: 8px;
+  }
+
+  .lart-admin-product-image-color select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .lart-admin-product-image-grid {
+    gap: 8px;
+  }
+
+  .lart-admin-product-image-cover {
+    top: 6px;
+    left: 6px;
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
